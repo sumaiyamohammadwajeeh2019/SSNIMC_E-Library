@@ -1,0 +1,25 @@
+{
+  "name": "SSNIMC E-Library - Shaheed Syed Nazrul Islam Medical College",
+  "short_name": "SSNIMC Library",
+  "description": "SSNIMC E-Library - 57 Books + Notes + Question Bank + AI - Kishoreganj",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a3d2e",
+  "theme_color": "#006A4E",
+  "icons": [
+    {
+      "src": "https://www.ssnimc.gov.bd/wp-content/uploads/2018/08/cropped-ssnimc_logo_coloured-1.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://www.ssnimc.gov.bd/wp-content/uploads/2018/08/cropped-ssnimc_logo_coloured-1.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
