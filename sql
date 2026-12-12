@@ -1,0 +1,2 @@
+create table if not exists books (id bigint generated always as identity primary key, title text not null, subj text, link text, created_at timestamptz default now());
+alter table books disable row level security;

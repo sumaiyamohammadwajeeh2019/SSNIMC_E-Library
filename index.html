@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SSNIMC - Scholar's Shelf</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#006A4E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial;max-width:900px;margin:auto;padding-bottom:110px;min-height:100vh;background:#eef2f7;color:#0f172a;overflow-x:hidden}
+.header{color:#fff;padding:16px 14px;text-align:center;border-radius:0 0 28px 28px;position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#0a3d2e,#006A4E,#0a7a5a);box-shadow:0 6px 20px rgba(0,106,78,.25)}
+.logoBox{display:flex;align-items:center;gap:10px;justify-content:center}
+.logo3d{width:68px;height:68px;border-radius:50%;background:#fff;padding:4px;object-fit:cover;border:3px solid rgba(255,215,0,.9);animation:logoSpin 6s ease-in-out infinite}
+@keyframes logoSpin{0%,100%{transform:rotateY(0deg)}50%{transform:rotateY(12deg)}}
+.header h1{font-size:20px;text-align:left}
+.header p{font-size:11px;opacity:.95;margin-top:4px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.topbar button{padding:8px 14px;border-radius:20px;border:none;font-weight:800;cursor:pointer;background:#ffffff;color:#006A4E;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.wrap{padding:12px;max-width:900px;margin:auto}
+.installBar{background:linear-gradient(135deg,#0a3d2e,#006A4E);color:#fff;padding:12px;margin:10px;border-radius:18px;display:flex;align-items:center;gap:10px;position:relative;z-index:5;box-shadow:0 6px 16px rgba(0,106,78,.18)}
+.installBar img{width:44px;height:44px;border-radius:12px;background:#fff;padding:2px}
+.installBar div{flex:1}.installBar b{font-size:13px}.installBar span{font-size:11px;opacity:.9;display:block}
+.installBtn{background:#FFD700;color:#0a3d2e;border:0;padding:10px 14px;border-radius:12px;font-weight:900;font-size:12px;cursor:pointer}
+.statBar{display:flex;gap:6px;padding:0 10px}.stat{flex:1;background:#ffffff;border:1px solid #e8eef5;border-radius:16px;padding:9px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.05)}.stat b{font-size:15px;color:#0a3d2e}.stat span{font-size:10px;color:#475569;display:block}
+.card{background:#ffffff;border:1px solid #e8eef5;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(15,23,42,.07)}
+.card h3{color:#0a3d2e!important;font-size:18px} .card h4{color:#1e1b4b!important} .card label{color:#334155!important} .card .small{color:#475569!important}
+h3{font-size:18px;margin-bottom:8px} h4{font-size:15px;margin:10px 0 8px}
+label{font-size:13px;font-weight:700;display:block;margin-top:8px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #e2e8f0;border-radius:12px;margin-top:4px;font-size:14px;background:#fff;color:#0f172a}
+textarea{resize:vertical}
+.btn{padding:11px 16px;border:0;border-radius:14px;font-weight:800;color:#fff;transition:all .25s ease;box-shadow:0 4px 12px rgba(102,126,234,.35);position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(102,126,234,.45)}
+.shine::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{0%{left:-80%}60%,100%{left:130%}}
+.btn-green{background:linear-gradient(135deg,#006A4E,#00a97a)} .btn-orange{background:linear-gradient(135deg,#ea580c,#f59e0b)} .btn-pink{background:linear-gradient(135deg,#ec008c,#fc6767)} .btn-blue{background:linear-gradient(135deg,#1e40af,#3b82f6)} .btn-purple{background:linear-gradient(135deg,#6d28d9,#a855f7)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.subj{padding:8px 12px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:700;color:#334155;cursor:pointer}
+.subj.active{background:#006A4E;color:#fff;box-shadow:0 4px 10px rgba(0,106,78,.25)}
+.book-list{list-style:none;margin-top:10px;border:1.5px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#fff}
+.book-item{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #f1f5f9}
+.book-item:last-child{border-bottom:0} .book-item:nth-child(even){background:#f8fafc}
+.book-num{width:32px;height:32px;min-width:32px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.book-info{flex:1;min-width:0} .book-info b{font-size:15px;color:#0f172a;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .book-info span{font-size:12px;color:#64748b}
+.boi{border:1.5px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:8px;background:#fff}
+.boi b{font-size:15px;color:#0f172a!important} .boi span{font-size:12px;color:#64748b!important} .boi p{color:#1e293b!important;font-size:13px;line-height:1.6}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;color:#fff;margin-bottom:4px}
+.small{font-size:12px;color:#475569;margin-top:6px}
+.aiBox{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:20px;padding:14px;margin:10px;box-shadow:0 6px 18px rgba(109,40,217,.08);position:relative;z-index:2}
+.ai-chat{background:#fff;border-radius:14px;padding:10px;font-size:13px;line-height:1.6;min-height:80px;white-space:pre-line;max-height:280px;overflow-y:auto;border:1px solid #e2e8f0;color:#0f172a}
+.ai-mini{display:flex;gap:6px;margin-top:8px}.ai-mini input{flex:1}.ai-mini button{width:52px;background:linear-gradient(135deg,#6d28d9,#a855f7);color:#fff;border:0;border-radius:12px;font-weight:800;cursor:pointer;font-size:16px}
+.ai-chip{display:inline-block;background:#fff;border:1px solid #e2e8f0;padding:6px 11px;border-radius:20px;font-size:11px;margin:4px 3px 0 0;cursor:pointer;color:#334155}
+.voiceBtn{width:52px;background:linear-gradient(135deg,#ef4444,#f59e0b)!important}
+.voiceBtn.listening{background:#dc2626!important}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffff;display:flex;padding:8px;gap:4px;z-index:20;border-top:1px solid #e8eef5;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.nav button{flex:1;padding:10px 2px;border:0;border-radius:12px;background:#f1f5f9;font-weight:800;font-size:11px;color:#334155}
+.nav button.active{background:linear-gradient(135deg,#006A4E,#00a97a);color:#fff}
+.hidden{display:none!important}
+.footer{margin-top:16px;text-align:center;background:linear-gradient(135deg,#0a3d2e,#006A4E);border-radius:22px;padding:16px;color:#fff;box-shadow:0 6px 18px rgba(0,106,78,.2)}
+.footer b{font-size:14px;color:#FFD700} .footer p{font-size:12px;color:#fff;margin-top:4px;line-height:1.6}
+.fab{position:fixed;bottom:78px;right:14px;z-index:30;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 22px rgba(219,39,119,.5)}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logoBox">
+<img class="logo3d" src="https://www.ssnimc.gov.bd/wp-content/uploads/2018/08/cropped-ssnimc_logo_coloured-1.jpg" alt="SSNIMC Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/0/0d/Shahid_Syed_Nazrul_Islam_Medical_College_logo.png'">
+<div><h1 data-en="SSNIMC - Scholar's Shelf" data-bn="SSNIMC - Scholar's Shelf">SSNIMC - Scholar's Shelf</h1><p style="text-align:left;margin:0" data-en="Shaheed Syed Nazrul Islam Medical College, Kishoreganj" data-bn="Shaheed Syed Nazrul Islam Medical College, Kishoreganj">Shaheed Syed Nazrul Islam Medical College, Kishoreganj</p></div>
+</div>
+<p data-en="Books • Notes • Student's Corner • Sahitto Corner • Teacher's Corner • AI" data-bn="বই • নোট • শিক্ষার্থী কর্নার • সাহিত্য কর্নার • শিক্ষক কর্নার • এআই">Books • Notes • Student's Corner • Literature Corner • Teacher's Corner • AI</p>
+<div class="topbar">
+<div style="display:flex;gap:6px">
+<button onclick="setLang('en')" id="btnEn" style="background:#fff;color:#6d28d9">EN</button>
+<button onclick="setLang('bn')" id="btnBn" style="background:rgba(255,255,255,.3);color:#fff">বাংলা</button>
+</div>
+<div style="display:flex;gap:6px">
+<button onclick="showAdminLogin()" id="adminBtn" style="background:#fff;color:#006A4E" data-en="🔐 Admin" data-bn="🔐 অ্যাডমিন">🔐 Admin</button>
+<button onclick="logoutAdmin()" id="logoutBtn" class="hidden" style="background:#fee2e2;color:#dc2626" data-en="Logout" data-bn="লগআউট">Logout</button>
+<button onclick="exportData()" style="background:#fff;color:#059669">⬇️ Export</button>
+<button onclick="document.getElementById('importFile').click()" style="background:#fff;color:#7c3aed">⬆️ Import</button>
+<input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)">
+</div>
+</div>
+</div>
+
+<div class="installBar"><img src="https://www.ssnimc.gov.bd/wp-content/uploads/2018/08/cropped-ssnimc_logo_coloured-1.jpg"><div><b data-en="SSNIMC Scholar's Shelf App" data-bn="এসএসএনআইএমসি স্কলার্স শেলফ">SSNIMC Scholar's Shelf </b><span data-en="SSNIMC - Scholar's Shelf" data-bn="SSNIMC - Scholar's Shelf">SSNIMC - Scholar's Shelf</span><span id="supabaseStatus" style="display:none"></span></div><button class="installBtn" onclick="installApp()">📱 INSTALL</button></div>
+
+<div class="statBar" style="margin-top:10px"><div class="stat"><b id="statBooks">8</b><span data-en="📚 Books" data-bn="📚 বই">📚 Books</span></div><div class="stat"><b id="statNotes">0</b><span data-en="📝 Notes" data-bn="📝 নোট">📝 Notes</span></div><div class="stat"><b>15</b><span data-en="📖 Sahitto" data-bn="📖 সাহিত্য">📖 Sahitto</span></div><div class="stat"><b>AI</b><span data-en="🎤 Voice" data-bn="🎤 ভয়েস">🎤 Voice</span></div></div>
+
+<div class="aiBox">
+<b data-en="🤖 SSNIMC AI Assistant" data-bn="🤖 এসএসএনআইএমসি এআই সহকারী">🤖 SSNIMC AI Assistant</b>
+<span style="font-size:10px;background:#00c853;color:#fff;padding:2px 7px;border-radius:10px;margin-left:4px" id="aiStatus">● LIVE</span>
+<div class="ai-chat" id="aiChat_main">Hello! 👋 I am SSNIMC AI.
+
+🎤 Tap MIC and speak your question!
+I will listen and answer by voice too.
+
+- Explain brachial plexus
+- What is the blood supply of the heart?</div>
+<div class="ai-mini">
+<input id="aiIn_main" placeholder="Ask or speak...">
+<button class="voiceBtn" id="micBtn" onclick="toggleVoice()" title="Voice Input">🎤</button>
+<button onclick="askAI('main')">➤</button>
+</div>
+<p class="small" id="voiceStatus" style="margin-top:4px">🎤 Voice: Tap mic and speak in English / Bangla</p>
+<div><span class="ai-chip" onclick="aiChip('main',this)">Explain brachial plexus</span><span class="ai-chip" onclick="aiChip('main',this)">What is the blood supply of the heart?</span><span class="ai-chip" onclick="aiChip('main',this)">Give anatomy viva tips</span><span class="ai-chip" onclick="aiChip('main',this)">Which book is best for anatomy?</span></div>
+<div id="adminKeysBox" class="hidden" style="margin-top:10px;background:#fff;border-radius:12px;padding:8px">
+<label style="margin:0;font-size:11px">🔑 Gemini API Key (Saved only in this browser)</label>
+<div style="display:flex;gap:6px;margin-top:4px"><input type="password" id="geminiKeyInput" placeholder="Paste Gemini Key here" style="flex:1;margin:0"><button onclick="saveGeminiKey()" style="padding:10px 14px;border:0;border-radius:10px;background:#006A4E;color:#fff;font-weight:800;cursor:pointer">Save</button></div>
+<p class="small" id="keyStatus" style="margin-top:4px">Status: Checking...</p>
+<label style="margin-top:8px;font-size:11px">🟢 Supabase URL (Optional - for Online Sync)</label>
+<input id="supabaseUrlInput" placeholder="https://xyz.supabase.co" style="margin:0">
+<label style="margin-top:6px;font-size:11px">🔑 Supabase Anon Key (Optional)</label>
+<input id="supabaseKeyInput" placeholder="Paste Anon Key" style="margin:0">
+<button onclick="saveSupabase()" style="margin-top:6px;padding:10px 14px;border:0;border-radius:10px;background:#3ecf8e;color:#fff;font-weight:800;cursor:pointer">Connect Supabase</button>
+</div>
+<div style="display:flex;gap:6px;margin-top:8px"><button onclick="speakAI()" style="flex:1;padding:9px;border:0;border-radius:11px;background:linear-gradient(135deg,#6d28d9,#a855f7);color:#fff;font-weight:800">🔊 Listen to AI</button><button onclick="stopSpeak()" style="flex:1;padding:9px;border:0;border-radius:11px;background:#fff;border:1px solid #ddd;font-weight:800">⏹️ Stop</button><button onclick="toggleVoice()" style="flex:1;padding:9px;border:0;border-radius:11px;background:linear-gradient(135deg,#ef4444,#f59e0b);color:#fff;font-weight:800">🎤 Speak</button></div>
+</div>
+
+<div class="wrap">
+<div id="main_home">
+<div class="card">
+<h3 data-en="📚 Books - List View" data-bn="📚 বই - লিস্ট ভিউ">📚 Books - List View</h3>
+<input id="searchBook" placeholder="Search books..." data-en-ph="Search books..." data-bn-ph="বই খুঁজুন..." oninput="renderBooks()">
+<div class="row" id="bookCats"></div>
+<ul class="book-list" id="bookList"></ul>
+<div id="adminBookAdd" class="hidden" style="background:#f8fafc;border:1.5px dashed #667eea;padding:12px;border-radius:14px;margin-top:10px">
+<h4 data-en="➕ Admin - Add New Book" data-bn="➕ অ্যাডমিন - নতুন বই যোগ করুন">➕ Admin - Add New Book</h4>
+<label data-en="Book Name *" data-bn="বইয়ের নাম *">Book Name *</label><input id="book_name">
+<label data-en="Subject" data-bn="বিষয়">Subject</label>
+<select id="book_sub"><option>Anatomy</option><option>Physiology</option><option>Biochemistry</option><option>Pathology</option><option>Pharmacology</option><option>Microbiology</option><option>Forensic Medicine</option><option>Community Medicine</option><option>Medicine</option><option>Surgery</option><option>Gynae & Obs</option><option>Ophthalmology</option><option>Otolaryngology</option><option>Orthopaedics</option><option>Rheumatology</option><option>Nephrology</option><option>Urology</option><option>Cardiology</option><option>Internal Medicine</option><option>General Surgery</option><option>Psychiatry</option><option>Paediatrics</option><option>Skin & Venereology</option></select>
+<label data-en="Google Drive Link *" data-bn="গুগল ড্রাইভ লিংক *">Google Drive Link *</label><input id="book_link" placeholder="https://drive.google.com/...">
+<button class="btn btn-green shine" onclick="addBook()" data-en="💾 Add Book" data-bn="💾 বই যোগ করুন">💾 Add Book</button>
+</div>
+</div>
+<div class="card">
+<h3 data-en="📝 Notes" data-bn="📝 নোট">📝 Notes</h3>
+<input id="searchNote" placeholder="Search notes..." data-en-ph="Search notes..." data-bn-ph="নোট খুঁজুন..." oninput="renderNotes()">
+<div id="noteList" style="margin-top:10px"></div>
+<div id="adminNoteAdd" class="hidden" style="background:#f8fafc;border:1.5px dashed #2193b0;padding:12px;border-radius:14px;margin-top:10px">
+<h4 data-en="➕ Admin - Add Note" data-bn="➕ অ্যাডমিন - নোট যোগ করুন">➕ Admin - Add Note</h4>
+<label data-en="Note Title *" data-bn="নোটের শিরোনাম *">Note Title *</label><input id="note_title">
+<label data-en="Drive Link" data-bn="ড্রাইভ লিংক">Drive Link</label><input id="note_link">
+<button class="btn btn-blue shine" onclick="addNote()" data-en="💾 Add Note" data-bn="💾 নোট যোগ করুন">💾 Add Note</button>
+</div>
+</div>
+</div>
+
+<div id="main_students" class="hidden">
+<div class="card"><h3 data-en="👨‍🎓 Student's Corner - Only Study" data-bn="👨‍🎓 শিক্ষার্থী কর্নার - শুধু পড়ালেখা">👨‍🎓 Student's Corner - Only Study</h3>
+<p class="small" data-en="Only Study • Diagram • Research • Question. No Meme, No Adda." data-bn="শুধু পড়ালেখা • ডায়াগ্রাম • রিসার্চ • প্রশ্ন। কোনো মিম, আড্ডা নয়।">Only Study • Diagram • Research • Question. No Meme, No Adda.</p>
+<label data-en="Your Name *" data-bn="তোমার নাম *">Your Name *</label><input id="stu_name">
+<label data-en="Subject" data-bn="বিষয়">Subject</label>
+<select id="stu_sub"><option>Anatomy</option><option>Physiology</option><option>Biochemistry</option><option>Pathology</option><option>Pharmacology</option><option>Microbiology</option><option>Forensic Medicine</option><option>Community Medicine</option><option>Medicine</option><option>Surgery</option><option>Gynae & Obs</option><option>Ophthalmology</option><option>Otolaryngology</option><option>Orthopaedics</option><option>Rheumatology</option><option>Nephrology</option><option>Urology</option><option>Cardiology</option><option>Internal Medicine</option><option>General Surgery</option><option>Psychiatry</option><option>Paediatrics</option><option>Skin & Venereology</option><option>Research</option></select>
+<label data-en="Type" data-bn="ধরন">Type</label><select id="stu_type"><option>Note</option><option>Diagram</option><option>Question</option><option>Research</option></select>
+<label data-en="Your Writing *" data-bn="তোমার লেখা *">Your Writing *</label><textarea id="stu_text" rows="4"></textarea>
+<button class="btn btn-green shine" onclick="submitStudent()" data-en="📩 Submit" data-bn="📩 জমা দাও">📩 Submit</button>
+<h4 data-en="📚 Approved Student Posts" data-bn="📚 অনুমোদিত শিক্ষার্থীদের পোস্ট">📚 Approved Student Posts</h4>
+<div id="studentList"></div>
+</div></div>
+
+<div id="main_sahitto" class="hidden">
+<div class="card"><h3 data-en="📚 Sahitto Corner - Read Books + Submit Writing" data-bn="📚 সাহিত্য কর্নার - বই পড়ুন + লেখা জমা দিন">📚 Sahitto Corner - Read Books + Submit Writing</h3>
+<h4 data-en="📖 Literature Books - List View" data-bn="📖 সাহিত্য বই - লিস্ট ভিউ">📖 Literature Books - List View</h4>
+<input id="searchSahitto" placeholder="Search - e.g. Himu..." data-en-ph="Search - e.g. Himu..." data-bn-ph="খুঁজুন - যেমন হিমু..." oninput="renderSahittoBooks()">
+<div class="row"><button class="subj active" onclick="setSahittoBookCat('All',this)">All</button><button class="subj" onclick="setSahittoBookCat('Golpo',this)" data-en="Golpo" data-bn="গল্প">Golpo</button><button class="subj" onclick="setSahittoBookCat('Uponnash',this)" data-en="Uponnash" data-bn="উপন্যাস">Uponnash</button><button class="subj" onclick="setSahittoBookCat('Kobita',this)" data-en="Kobita" data-bn="কবিতা">Kobita</button><button class="subj" onclick="setSahittoBookCat('Probondho',this)" data-en="Probondho" data-bn="প্রবন্ধ">Probondho</button></div>
+<ul class="book-list" id="sahittoBooksList" style="margin-top:12px"></ul>
+<div id="sahittoAdminAdd" class="hidden" style="background:#f8fafc;border:1.5px dashed #667eea;padding:12px;border-radius:14px;margin-top:12px">
+<h4 data-en="➕ Admin - Add New Sahitto Book" data-bn="➕ অ্যাডমিন - নতুন সাহিত্য বই যোগ করুন">➕ Admin - Add New Sahitto Book</h4>
+<label data-en="Book Name *" data-bn="বইয়ের নাম *">Book Name *</label><input id="sah_book_name">
+<label data-en="Author *" data-bn="লেখক *">Author *</label><input id="sah_book_author">
+<label data-en="Category" data-bn="ক্যাটাগরি">Category</label><select id="sah_book_cat"><option>Golpo</option><option>Uponnash</option><option>Kobita</option><option>Probondho</option></select>
+<label data-en="Google Drive Link *" data-bn="গুগল ড্রাইভ লিংক *">Google Drive Link *</label><input id="sah_book_link" placeholder="https://drive.google.com/...">
+<button class="btn btn-green shine" onclick="addSahittoBook()" data-en="💾 Add Book" data-bn="💾 বই যোগ করুন">💾 Add Book</button>
+</div>
+<div style="background:#fdf2f8;border:1.5px dashed #ec008c;padding:12px;border-radius:14px;margin-top:12px">
+<h4 data-en="✍️ Submit Your Writing" data-bn="✍️ তোমার লেখা জমা দাও">✍️ Submit Your Writing</h4>
+<label data-en="Your Name *" data-bn="তোমার নাম *">Your Name *</label><input id="sah_name">
+<label data-en="Writing Title *" data-bn="লেখার নাম *">Writing Title *</label><input id="sah_title">
+<label data-en="Type *" data-bn="ধরন *">Type *</label><select id="sah_type"><option>Golpo</option><option>Kobita</option><option>Uponnash</option><option>Probondho</option></select>
+<label data-en="Your Writing *" data-bn="তোমার লেখা *">Your Writing *</label><textarea id="sah_text" rows="4"></textarea>
+<button class="btn btn-pink shine" onclick="submitSahitto()" data-en="📩 Submit" data-bn="📩 জমা দাও">📩 Submit</button>
+</div>
+<h4 data-en="✍️ Your Writings - Read" data-bn="✍️ তোমাদের লেখা - পড়ুন">✍️ Your Writings - Read</h4>
+<div id="sahittoStudentList"></div>
+</div></div>
+
+<div id="main_teachers" class="hidden">
+<div class="card"><h3 data-en="👩‍🏫 Teacher's Corner - Notes + Guideline" data-bn="👩‍🏫 শিক্ষক কর্নার - নোট + নির্দেশনা">👩‍🏫 Teacher's Corner - Notes + Guideline</h3>
+<p class="small" data-en="Only Teachers can post here." data-bn="এখানে শুধু শিক্ষকরা পোস্ট করতে পারবেন।">Only Teachers can post here.</p>
+<div id="teacherList"></div>
+<div id="teacherAdminAdd" class="hidden" style="background:#fff7ed;border:1.5px dashed #ff9966;padding:12px;border-radius:14px;margin-top:10px">
+<h4 data-en="➕ Teacher - Add Note / Guideline" data-bn="➕ শিক্ষক - নোট / নির্দেশনা যোগ করুন">➕ Teacher - Add Note / Guideline</h4>
+<label data-en="Teacher's Name *" data-bn="শিক্ষকের নাম *">Teacher Name *</label><input id="tea_name">
+<label data-en="Title *" data-bn="শিরোনাম *">Title *</label><input id="tea_title">
+<label data-en="Message *" data-bn="বার্তা *">Message *</label><textarea id="tea_text" rows="3"></textarea>
+<label data-en="Drive Link (Optional)" data-bn="ড্রাইভ লিংক (ঐচ্ছিক)">Drive Link (Optional)</label><input id="tea_link">
+<button class="btn btn-orange shine" onclick="addTeacher()" data-en="💾 Post" data-bn="💾 পোস্ট করুন">💾 Post</button>
+</div>
+<div id="adminPassBox" class="hidden" style="background:#fef2f2;border:1.5px dashed #dc2626;padding:12px;border-radius:14px;margin-top:12px">
+<h4>🔑 Change Admin Password</h4>
+<label>New Password</label><input id="newPass" type="password" placeholder="New strong password">
+<button class="btn" style="background:#dc2626" onclick="changePass()">Change Password</button>
+<p class="small">Current password is <b>Sumaiya@2026</b></p>
+</div>
+</div></div>
+
+<div id="main_ai" class="hidden">
+<div class="card"><h3 data-en="🤖 AI Study Helper" data-bn="🤖 এআই স্টাডি হেল্পার">🤖 AI Study Helper</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button class="subj" onclick="quickAI('Anatomy')">Anatomy</button><button class="subj" onclick="quickAI('Physiology')">Physiology</button><button class="subj" onclick="quickAI('Biochemistry')">Biochemistry</button><button class="subj" onclick="quickAI('Pathology')">Pathology</button><button class="subj" onclick="quickAI('Pharmacology')">Pharmacology</button><button class="subj" onclick="quickAI('Microbiology')">Microbiology</button><button class="subj" onclick="quickAI('Forensic Medicine')">Forensic Medicine</button><button class="subj" onclick="quickAI('Community Medicine')">Community Medicine</button><button class="subj" onclick="quickAI('Medicine')">Medicine</button><button class="subj" onclick="quickAI('Surgery')">Surgery</button><button class="subj" onclick="quickAI('Gynae & Obs')">Gynae & Obs</button><button class="subj" onclick="quickAI('Ophthalmology')">Ophthalmology</button><button class="subj" onclick="quickAI('Otolaryngology')">Otolaryngology</button><button class="subj" onclick="quickAI('Psychiatry')">Psychiatry</button><button class="subj" onclick="quickAI('Paediatrics')">Paediatrics</button><button class="subj" onclick="quickAI('Skin & Venereology')">Skin & Venereology</button><button class="subj" onclick="quickAI('Cardiology')">Cardiology</button></div>
+<div id="aiQuickRes" class="ai-chat" style="display:none;margin-top:10px"></div>
+<p class="small">Use the AI box on top for full voice chat. Tap 🎤 and speak.</p>
+</div></div>
+
+<!-- FOOTER - UPDATED ONLY THIS PART -->
+<div class="footer">
+  <b style="font-size:17px;letter-spacing:.3px">💜 Dr. Sumaiya Mohammad</b>
+  <p style="margin-top:8px;font-size:13px;line-height:1.7">
+    Assistant Professor<br>
+    Department of Physiology
+  </p>
+  <p style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.5">
+    Shaheed Syed Nazrul Islam Medical College, Kishoreganj
+
+ <p style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.5">
+
+   ❤️ Dear Students, Dream Big, Study with Heart, and Never Stop Learning.<br>
+    Dear Teachers, Thank You for Guiding the Next Generation of Doctors. ❤️
+  </p>
+   <p style="font-size:10px;opacity:.7;margin-top:4px">© 2026 SSNIMC - Scholar's Shelf • All Rights Reserved</p>
+</div>
+</div>
+
+<div class="nav">
+<button onclick="showTab('home',this)" class="active" data-en="🏠 Home" data-bn="🏠 হোম">🏠 Home</button>
+<button onclick="showTab('students',this)" data-en="👨‍🎓 Students" data-bn="👨‍🎓 শিক্ষার্থী">👨‍🎓 Students</button>
+<button onclick="showTab('sahitto',this)" data-en="📚 Literature" data-bn="📚 সাহিত্য">📚 Literature</button>
+<button onclick="showTab('teachers',this)" data-en="👩‍🏫 Teachers" data-bn="👩‍🏫 শিক্ষক">👩‍🏫 Teachers</button>
+<button onclick="showTab('ai',this)" data-en="🤖 AI" data-bn="🤖 এআই">🤖 AI</button>
+</div>
+<button class="fab" onclick="showTab('ai');document.getElementById('aiIn_main').focus()">🤖</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let SUPABASE_URL = localStorage.getItem('ssnimc_supabase_url') || '';
+let SUPABASE_KEY = localStorage.getItem('ssnimc_supabase_key') || '';
+let supabaseClient = null;
+function initSupabase(){
+  if(SUPABASE_URL && SUPABASE_KEY && window.supabase){
+    try{ supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); syncFromSupabase(); }catch(e){}
+  }
+}
+function saveSupabase(){
+  let u=document.getElementById('supabaseUrlInput').value.trim();
+  let k=document.getElementById('supabaseKeyInput').value.trim();
+  if(!u||!k) return alert('Paste Supabase URL + Anon Key');
+  localStorage.setItem('ssnimc_supabase_url',u); localStorage.setItem('ssnimc_supabase_key',k);
+  SUPABASE_URL=u; SUPABASE_KEY=k; initSupabase(); alert('✅ Connected!');
+}
+async function syncFromSupabase(){
+  if(!supabaseClient) return;
+  try{
+    let {data,error}=await supabaseClient.from('books').select('*').order('created_at',{ascending:false});
+    if(!error && data && data.length>0){ books=data.map(d=>({title:d.title,sub:d.subj,link:d.link||''})); saveBooks(); renderBooks(); }
+  }catch(e){}
+}
+async function saveToSupabase(table,item){
+  if(!supabaseClient) return;
+  try{ await supabaseClient.from(table).insert([item]); }catch(e){}
+}
+let lastAI=''; let recognition=null; let isListening=false;
+function toggleVoice(){
+  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ alert('Voice not supported in this browser. Use Chrome on Android.'); return; }
+  if(isListening){ try{recognition.stop();}catch(e){} return; }
+  recognition = new SR();
+  recognition.lang = currentLang==='bn' ? 'bn-BD' : 'en-US';
+  recognition.interimResults=false; recognition.maxAlternatives=1;
+  let micBtn=document.getElementById('micBtn');
+  let status=document.getElementById('voiceStatus');
+  recognition.onstart=()=>{ isListening=true; micBtn.classList.add('listening'); micBtn.innerText='🔴'; status.innerText='🎤 Listening... Speak now...'; };
+  recognition.onend=()=>{ isListening=false; micBtn.classList.remove('listening'); micBtn.innerText='🎤'; status.innerText='🎤 Voice: Tap mic and speak'; };
+  recognition.onerror=(e)=>{ isListening=false; micBtn.classList.remove('listening'); micBtn.innerText='🎤'; status.innerText='❌ Voice error: '+e.error+' - Try again'; };
+  recognition.onresult=(e)=>{
+    let transcript=e.results[0][0].transcript;
+    document.getElementById('aiIn_main').value=transcript;
+    status.innerText='✅ You said: '+transcript;
+    askAI('main');
+  };
+  recognition.start();
+}
+function speakAI(){ if(!lastAI){alert('Ask AI a question first');return;} speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(lastAI); u.lang=currentLang==='bn'?'bn-BD':'en-US'; u.rate=0.95; speechSynthesis.speak(u); }
+function stopSpeak(){ speechSynthesis.cancel(); }
+function getGeminiKey(){return localStorage.getItem('ssnimc_gemini_key')||'';}
+function saveGeminiKey(){let k=document.getElementById('geminiKeyInput').value.trim();if(!k){alert('Paste your Gemini Key first');return;}localStorage.setItem('ssnimc_gemini_key',k);document.getElementById('geminiKeyInput').value='';updateKeyStatus();alert('✅ Key Saved!');}
+function updateKeyStatus(){let k=getGeminiKey();let el=document.getElementById('keyStatus');if(el){el.innerText=k?'Status: ✅ Key Saved - Ready':'Status: ❌ No Key - Offline Mode.';}}
+function aiChip(tab,el){document.getElementById('aiIn_'+tab).value=el.innerText;askAI(tab);}
+function quickAI(topic){document.getElementById('aiIn_main').value='Give important topics of '+topic;askAI('main');showTab('ai',null);}
+async function askAI(tab){
+  let inp=document.getElementById('aiIn_'+tab);
+  let q=(inp.value||'').trim(); if(!q) q='Give anatomy viva tips';
+  let chatBox=document.getElementById('aiChat_main');
+  chatBox.innerText='You: '+q+'\n\n🤖 SSNIMC AI is writing... Please wait...';
+  inp.value='';
+  let GEMINI_API_KEY=getGeminiKey();
+  if(!GEMINI_API_KEY || GEMINI_API_KEY.length<10){
+    let oldAns=getOldAnswer(q);
+    chatBox.innerText='You: '+q+'\n\n🤖 SSNIMC AI (Offline Mode):\n'+oldAns+'\n\n⚠️ For Live AI, paste your Gemini Key above.';
+    lastAI=oldAns; speakAI(); return;
+  }
+  try{
+    let res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+GEMINI_API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:"You are a teacher at SSNIMC Medical College. Explain to an MBBS student in simple English, in viva style, in short points. Question: "+q}]}]})});
+    let data=await res.json();
+    if(data.error){throw new Error(data.error.message||'Invalid Key');}
+    let ans=data.candidates?.[0]?.content?.parts?.[0]?.text||'Please try again.';
+    chatBox.innerText='You: '+q+'\n\n🤖 SSNIMC AI:\n'+ans;
+    lastAI=ans;
+    let qr=document.getElementById('aiQuickRes'); if(qr){qr.style.display='block';qr.innerText='🤖 SSNIMC AI:\n'+ans;}
+    document.getElementById('aiStatus').innerText='● LIVE';
+    speakAI();
+  }catch(e){
+    chatBox.innerText='❌ Error: '+e.message+'\n\nOffline answer:\n'+getOldAnswer(q);
+    document.getElementById('aiStatus').innerText='● OFFLINE';
+  }
+}
+function getOldAnswer(q){
+  let low=q.toLowerCase();
+  if(low.includes('brachial')) return 'Brachial Plexus - Roots C5,C6,C7,C8,T1 - Trunks Upper, Middle, Lower - Cords Lateral, Posterior, Medial - Erb C5,6 Waiter Tip, Klumpke C8,T1 Claw Hand';
+  if(low.includes('heart')||low.includes('cvs')) return 'Heart: RCA - SA Node, AV Node. LAD - Widow Maker. LCx - Lateral LV';
+  if(low.includes('viva')) return 'Viva: Start with Definition + Classification, Remember Diagram, Add Clinical Correlation, If you do not know, say Sorry Sir';
+  if(low.includes('which book')||low.includes('book')) return 'Anatomy: BD Chaurasia + Netter, Physiology: Guyton, Biochemistry: Harper, Pathology: Robbins, Pharmacology: Katzung, Microbiology: Ananthanarayan, Forensic: Reddy, Community: Park, Medicine: Davidson, Surgery: Bailey, Gynae: DC Dutta, Paediatrics: Nelson, Ophthalmology: Dutta, Otolaryngology: Dhingra, Psychiatry: Kaplan, Skin: Fitzpatrick';
+  return 'Remember Definition + Classification + Diagram + Clinical Correlation. Open the book from the Library.';
+}
+let currentLang=localStorage.getItem('ssnimc_lang')||'en';
+function setLang(lang){
+ currentLang=lang; localStorage.setItem('ssnimc_lang',lang);
+ document.getElementById('btnEn').style.background=lang==='en'?'#fff':'rgba(255,255,255,.3)';
+ document.getElementById('btnEn').style.color=lang==='en'?'#6d28d9':'#fff';
+ document.getElementById('btnBn').style.background=lang==='bn'?'#fff':'rgba(255,255,255,.3)';
+ document.getElementById('btnBn').style.color=lang==='bn'?'#6d28d9':'#fff';
+ document.querySelectorAll('[data-en]').forEach(el=>{ el.innerText=lang==='bn'?el.getAttribute('data-bn'):el.getAttribute('data-en'); });
+ document.querySelectorAll('[data-en-ph]').forEach(el=>{ el.placeholder=lang==='bn'?el.getAttribute('data-bn-ph'):el.getAttribute('data-en-ph'); });
+ document.body.style.fontFamily=lang==='bn'?"'Hind Siliguri',system-ui,Arial":"system-ui,Arial";
+ renderBooks(); renderNotes(); renderSahittoBooks(); renderStudents(); renderSahittoStudents(); renderTeachers();
+}
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();return;}alert('Chrome: 3 dots > Add to Home Screen');}
+function showTab(t,el){['home','students','sahitto','teachers','ai'].forEach(x=>document.getElementById('main_'+x).classList.add('hidden'));document.getElementById('main_'+t).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');if(t==='sahitto')renderSahittoBooks();if(t==='students')renderStudents();if(t==='teachers')renderTeachers();window.scrollTo({top:0,behavior:'smooth'});}
+let isAdmin=localStorage.getItem('ssnimc_admin')==='1';
+function getAdminPass(){return localStorage.getItem('ssnimc_pass')||'Sumaiya@2026';}
+function showAdminLogin(){let p=prompt('Admin Password dao:');if(p===getAdminPass()){isAdmin=true;localStorage.setItem('ssnimc_admin','1');updateAdminUI();alert('✅ Admin Login Successful!');}else if(p!==null)alert('❌ Wrong Password!');}
+function logoutAdmin(){isAdmin=false;localStorage.removeItem('ssnimc_admin');updateAdminUI();}
+function changePass(){let n=document.getElementById('newPass').value.trim();if(n.length<6)return alert('Password 6 er beshi hote hobe!');localStorage.setItem('ssnimc_pass',n);alert('✅ Password Changed!');document.getElementById('newPass').value='';}
+function updateAdminUI(){document.getElementById('adminBtn').classList.toggle('hidden',isAdmin);document.getElementById('logoutBtn').classList.toggle('hidden',!isAdmin);document.getElementById('adminKeysBox').classList.toggle('hidden',!isAdmin);['adminBookAdd','adminNoteAdd','sahittoAdminAdd','teacherAdminAdd','adminPassBox'].forEach(id=>{let e=document.getElementById(id);if(e)e.classList.toggle('hidden',!isAdmin);});renderBooks();renderSahittoBooks();renderTeachers();}
+function exportData(){let data={books,notes,students,sahittoBooks,sahittoStudents,teachers};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ssnimc-data.json';a.click();alert('✅ Export hoyeche!');}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){try{let d=JSON.parse(r.result);if(d.books)books=d.books;if(d.notes)notes=d.notes;if(d.students)students=d.students;if(d.sahittoBooks)sahittoBooks=d.sahittoBooks;if(d.sahittoStudents)sahittoStudents=d.sahittoStudents;if(d.teachers)teachers=d.teachers;saveBooks();saveNotes();saveStudents();saveSahittoBooks();saveSahittoStudents();saveTeachers();renderBooks();renderNotes();renderStudents();renderSahittoStudents();renderTeachers();alert('✅ Import hoyeche!');}catch(err){alert('❌ File ta thik na!');}};r.readAsText(f);}
+let books=JSON.parse(localStorage.getItem('ssnimc_books')||'null')||[
+{title:'Physiology - Guyton',sub:'Physiology',link:''},
+{title:'Physiology - Ganong Review',sub:'Physiology',link:''},
+{title:'Anatomy - BD Chaurasia',sub:'Anatomy',link:''},
+{title:'Biochemistry - Harper',sub:'Biochemistry',link:''},
+{title:'Pathology - Robbins',sub:'Pathology',link:''},
+{title:'Pharmacology - Katzung',sub:'Pharmacology',link:''},
+{title:'Ananthanarayan Microbiology',sub:'Microbiology',link:''},
+{title:'Jawetz Microbiology',sub:'Microbiology',link:''},
+{title:'Reddy Forensic Medicine',sub:'Forensic Medicine',link:''},
+{title:'Vij Forensic Medicine',sub:'Forensic Medicine',link:''},
+{title:'Park Community Medicine',sub:'Community Medicine',link:''},
+{title:'Rahman Community Medicine',sub:'Community Medicine',link:''},
+{title:'Medicine - Davidson',sub:'Medicine',link:''},
+{title:'Surgery - Bailey',sub:'Surgery',link:''},
+{title:'DC Dutta Obstetrics',sub:'Gynae & Obs',link:''},
+{title:'DC Dutta Gynaecology',sub:'Gynae & Obs',link:''},
+{title:'Dutta Ophthalmology',sub:'Ophthalmology',link:''},
+{title:'Kanski Ophthalmology',sub:'Ophthalmology',link:''},
+{title:'Dhingra Otolaryngology',sub:'Otolaryngology',link:''},
+{title:'Maheshwari Orthopedics',sub:'Orthopaedics',link:''},
+{title:'Kelley Rheumatology',sub:'Rheumatology',link:''},
+{title:'Brenner & Rector Nephrology',sub:'Nephrology',link:''},
+{title:'Campbell Urology',sub:'Urology',link:''},
+{title:'Braunwald Cardiology',sub:'Cardiology',link:''},
+{title:'Harrison Internal Medicine',sub:'Internal Medicine',link:''},
+{title:'Davidson Internal Medicine',sub:'Internal Medicine',link:''},
+{title:'Bailey & Love General Surgery',sub:'General Surgery',link:''},
+{title:'Kaplan Psychiatry',sub:'Psychiatry',link:''},
+{title:'Shorter Oxford Psychiatry',sub:'Psychiatry',link:''},
+{title:'Nelson Paediatrics',sub:'Paediatrics',link:''},
+{title:'Ghai Paediatrics',sub:'Paediatrics',link:''},
+{title:'Fitzpatrick Dermatology',sub:'Skin & Venereology',link:''},
+{title:'Rook Skin & Venereology',sub:'Skin & Venereology',link:''}
+];
+let bookCat='All';function saveBooks(){localStorage.setItem('ssnimc_books',JSON.stringify(books));}
+function renderBooks(){
+let q=(document.getElementById('searchBook')?.value||'').toLowerCase();
+let cats=['All','Anatomy','Physiology','Biochemistry','Pathology','Pharmacology','Microbiology','Forensic Medicine','Community Medicine','Medicine','Surgery','Gynae & Obs','Ophthalmology','Otolaryngology','Orthopaedics','Rheumatology','Nephrology','Urology','Cardiology','Internal Medicine','General Surgery','Psychiatry','Paediatrics','Skin & Venereology'];
+document.getElementById('bookCats').innerHTML=cats.map(c=>`<button class="subj ${bookCat===c?'active':''}" onclick="bookCat='${c}';renderBooks()">${c}</button>`).join('');
+let list=books.filter(b=>(bookCat==='All'||b.sub===bookCat)&&b.title.toLowerCase().includes(q));
+document.getElementById('bookList').innerHTML=list.map((b,i)=>{let idx=books.indexOf(b);let btn=b.link?`<button class="btn btn-green shine" style="padding:7px 12px;font-size:12px" onclick="window.open('${b.link}','_blank')">${currentLang==='bn'?'📖 পড়ুন':'📖 Read'}</button>`:`<button class="btn" style="background:#f59e0b;padding:7px 12px;font-size:12px">⏳ Soon</button>`;let extra=isAdmin?`<button class="btn btn-blue" style="padding:7px 10px;font-size:12px" onclick="editBookLink(${idx})">🔗</button><button class="btn" style="background:#fee2e2;color:#dc2626;padding:7px 10px;font-size:12px" onclick="deleteBook(${idx})">🗑️</button>`:'';return `<li class="book-item"><div class="book-num">${i+1}</div><div class="book-info"><b>${b.title}</b><span>${b.sub} • Book</span></div>${btn}${extra}</li>`;}).join('')||'<li class="book-item">No book found</li>';document.getElementById('statBooks').innerText=books.length;}
+function addBook(){if(!isAdmin)return;let t=document.getElementById('book_name').value.trim();let s=document.getElementById('book_sub').value;let l=document.getElementById('book_link').value.trim();if(!t)return alert('Book name dao!');books.unshift({title:t,sub:s,link:l});saveBooks();saveToSupabase('books',{title:t,subj:s,link:l});renderBooks();alert('✅ Book Added!');}
+function editBookLink(i){let l=prompt('Drive Link dao - '+books[i].title,books[i].link||'');if(l!==null){books[i].link=l.trim();saveBooks();renderBooks();}}
+function deleteBook(i){if(confirm('Delete korba?')){books.splice(i,1);saveBooks();renderBooks();}}
+let notes=JSON.parse(localStorage.getItem('ssnimc_notes')||'[]');function saveNotes(){localStorage.setItem('ssnimc_notes',JSON.stringify(notes));}
+function renderNotes(){let q=(document.getElementById('searchNote')?.value||'').toLowerCase();let list=notes.filter(n=>n.title.toLowerCase().includes(q));document.getElementById('noteList').innerHTML=list.map((n,i)=>`<div class="boi"><b>📝 ${n.title}</b><div class="row">${n.link?`<button class="btn btn-blue shine" onclick="window.open('${n.link}','_blank')">📖 Read</button>`:''}${isAdmin?`<button class="btn" style="background:#fee2e2;color:#dc2626" onclick="notes.splice(${i},1);saveNotes();renderNotes()">🗑️</button>`:''}</div></div>`).join('')||'<p style="text-align:center;color:#64748b">No notes yet</p>';document.getElementById('statNotes').innerText=notes.length;}
+function addNote(){if(!isAdmin)return;let t=document.getElementById('note_title').value.trim();let l=document.getElementById('note_link').value.trim();if(!t)return alert('Title dao!');notes.unshift({title:t,link:l});saveNotes();renderNotes();alert('✅ Note Added!');}
+let students=JSON.parse(localStorage.getItem('ssnimc_students')||'[]');function saveStudents(){localStorage.setItem('ssnimc_students',JSON.stringify(students));}
+function submitStudent(){let n=document.getElementById('stu_name').value.trim();let s=document.getElementById('stu_sub').value;let ty=document.getElementById('stu_type').value;let tx=document.getElementById('stu_text').value.trim();if(!n||!tx)return alert('Name + Writing dao!');students.unshift({name:n,sub:s,type:ty,text:tx,approved:false});saveStudents();alert('✅ Joma hoyeche!');document.getElementById('stu_text').value='';}
+function renderStudents(){let approved=students.filter(s=>s.approved);let pending=isAdmin?students.filter(s=>!s.approved):[];let h='';if(isAdmin&&pending.length){h+=`<h4>⏳ Pending (${pending.length})</h4>`+pending.map((p,i)=>{let idx=students.indexOf(p);return `<div class="boi"><b>${p.type} - ${p.sub}</b><br><span>By ${p.name}</span><p>${p.text}</p><div class="row"><button class="btn btn-green" onclick="students[${idx}].approved=true;saveStudents();renderStudents()">✅ Approve</button><button class="btn" style="background:#fee2e2;color:#dc2626" onclick="students.splice(${idx},1);saveStudents();renderStudents()">🗑️ Delete</button></div></div>`}).join('');}h+=approved.map(s=>`<div class="boi"><span class="badge" style="background:linear-gradient(135deg,#2193b0,#6dd5ed)">${s.type} • ${s.sub}</span><br><b>By ${s.name}</b><p>${s.text}</p></div>`).join('')||'<p style="text-align:center;color:#64748b">No posts yet</p>';document.getElementById('studentList').innerHTML=h;}
+let sahittoBooks=JSON.parse(localStorage.getItem('ssnimc_sahitto_books')||'null')||[{title:'Himu',author:'Humayun Ahmed',cat:'Uponnash',link:''},{title:'Misir Ali Somogro',author:'Humayun Ahmed',cat:'Golpo',link:''},{title:'Debi',author:'Humayun Ahmed',cat:'Uponnash',link:''},{title:'Golpo Guccho',author:'Rabindranath Thakur',cat:'Golpo',link:''},{title:'Sesher Kobita',author:'Rabindranath Thakur',cat:'Uponnash',link:''},{title:'Gitanjali',author:'Rabindranath Thakur',cat:'Kobita',link:''},{title:'Ruposhi Bangla',author:'Jibonanondo Das',cat:'Kobita',link:''},{title:'Padma Nodir Majhi',author:'Manik Bandopadhyay',cat:'Uponnash',link:''},{title:'Pather Panchali',author:'Bibhutibhushan Bandopadhyay',cat:'Uponnash',link:''},{title:'Lal Shalu',author:'Syed Waliullah',cat:'Uponnash',link:''},{title:'Kobor',author:'Jasimuddin',cat:'Kobita',link:''},{title:'Nokshi Kanthar Math',author:'Jasimuddin',cat:'Kobita',link:''},{title:'Kothao Keu Nei',author:'Humayun Ahmed',cat:'Uponnash',link:''},{title:'Amar Bondhu Rashed',author:'Muhammed Zafar Iqbal',cat:'Golpo',link:''},{title:'Ekattorer Dinguli',author:'Jahanara Imam',cat:'Probondho',link:''}];
+let sahittoBookCat='All';function saveSahittoBooks(){localStorage.setItem('ssnimc_sahitto_books',JSON.stringify(sahittoBooks));}
+function setSahittoBookCat(c,el){sahittoBookCat=c;document.querySelectorAll('#main_sahitto .subj').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderSahittoBooks();}
+function renderSahittoBooks(){let q=(document.getElementById('searchSahitto')?.value||'').toLowerCase();let list=sahittoBooks.filter(b=>(sahittoBookCat==='All'||b.cat===sahittoBookCat)&&(b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q)));document.getElementById('sahittoBooksList').innerHTML=list.map((b,i)=>{let idx=sahittoBooks.indexOf(b);let btn=b.link?`<button class="btn btn-green shine" style="padding:7px 12px;font-size:12px" onclick="window.open('${b.link}','_blank')">📖 Read</button>`:`<button class="btn" style="background:#f59e0b;padding:7px 12px;font-size:12px">⏳ Soon</button>`;let extra=isAdmin?`<button class="btn btn-blue" style="padding:7px 10px;font-size:12px" onclick="editSahittoBookLink(${idx})">🔗</button><button class="btn" style="background:#fee2e2;color:#dc2626;padding:7px 10px;font-size:12px" onclick="deleteSahittoBook(${idx})">🗑️</button>`:'';return `<li class="book-item"><div class="book-num">${i+1}</div><div class="book-info"><b>${b.title}</b><span>By ${b.author} • ${b.cat}</span></div>${btn}${extra}</li>`;}).join('')||'<li class="book-item">No book found</li>';}
+function addSahittoBook(){if(!isAdmin)return;let t=document.getElementById('sah_book_name').value.trim();let a=document.getElementById('sah_book_author').value.trim();let c=document.getElementById('sah_book_cat').value;let l=document.getElementById('sah_book_link').value.trim();if(!t||!a)return alert('Book Name + Author dao!');sahittoBooks.unshift({title:t,author:a,cat:c,link:l});saveSahittoBooks();renderSahittoBooks();alert('✅ Book Added!');}
+function editSahittoBookLink(i){let l=prompt('Drive Link dao - '+sahittoBooks[i].title,sahittoBooks[i].link||'');if(l!==null){sahittoBooks[i].link=l.trim();saveSahittoBooks();renderSahittoBooks();}}
+function deleteSahittoBook(i){if(confirm('Delete korba?')){sahittoBooks.splice(i,1);saveSahittoBooks();renderSahittoBooks();}}
+let sahittoStudents=JSON.parse(localStorage.getItem('ssnimc_sahitto_students')||'[]');function saveSahittoStudents(){localStorage.setItem('ssnimc_sahitto_students',JSON.stringify(sahittoStudents));}
+function submitSahitto(){let n=document.getElementById('sah_name').value.trim();let t=document.getElementById('sah_title').value.trim();let ty=document.getElementById('sah_type').value;let tx=document.getElementById('sah_text').value.trim();if(!n||!t||!tx)return alert('Sob fill koro!');sahittoStudents.unshift({name:n,title:t,type:ty,text:tx,approved:false});saveSahittoStudents();alert('✅ Joma hoyeche!');document.getElementById('sah_text').value='';}
+function renderSahittoStudents(){let approved=sahittoStudents.filter(s=>s.approved);let pending=isAdmin?sahittoStudents.filter(s=>!s.approved):[];let h='';if(isAdmin&&pending.length){h+=`<h4>⏳ Pending (${pending.length})</h4>`+pending.map(p=>{let idx=sahittoStudents.indexOf(p);return `<div class="boi"><b>${p.title} - ${p.type}</b><br><span>By ${p.name}</span><p>${p.text}</p><div class="row"><button class="btn btn-green" onclick="sahittoStudents[${idx}].approved=true;saveSahittoStudents();renderSahittoStudents()">✅ Approve</button><button class="btn" style="background:#fee2e2;color:#dc2626" onclick="sahittoStudents.splice(${idx},1);saveSahittoStudents();renderSahittoStudents()">🗑️</button></div></div>`}).join('');}h+=approved.map(s=>`<div class="boi"><span class="badge" style="background:linear-gradient(135deg,#ec008c,#fc6767)">${s.type}</span><br><b>${s.title}</b><br><span>By ${s.name}</span><p>${s.text}</p></div>`).join('')||'<p style="text-align:center;color:#64748b">No writings yet</p>';document.getElementById('sahittoStudentList').innerHTML=h;}
+let teachers=JSON.parse(localStorage.getItem('ssnimc_teachers')||'null')||[{name:'Dr. Sumaiya Mohammad',title:'Welcome - How to Study Physiology',text:'Daily 2 hours Physiology poro, Diagram practice koro. - Dr. Sumaiya',link:''}];
+function saveTeachers(){localStorage.setItem('ssnimc_teachers',JSON.stringify(teachers));}
+function renderTeachers(){document.getElementById('teacherList').innerHTML=teachers.map((t,i)=>`<div class="boi"><span class="badge" style="background:linear-gradient(135deg,#ff9966,#ff5e62)">👩‍🏫 Teacher</span><br><b>${t.title}</b><br><span>By ${t.name}</span><p>${t.text}</p><div class="row">${t.link?`<button class="btn btn-orange shine" onclick="window.open('${t.link}','_blank')">📖 Open</button>`:''}${isAdmin?`<button class="btn" style="background:#fee2e2;color:#dc2626" onclick="teachers.splice(${i},1);saveTeachers();renderTeachers()">🗑️</button>`:''}</div></div>`).join('');}
+function addTeacher(){if(!isAdmin)return;let n=document.getElementById('tea_name').value.trim();let t=document.getElementById('tea_title').value.trim();let tx=document.getElementById('tea_text').value.trim();let l=document.getElementById('tea_link').value.trim();if(!n||!t||!tx)return alert('Sob fill koro!');teachers.unshift({name:n,title:t,text:tx,link:l});saveTeachers();renderTeachers();alert('✅ Teacher Post Added!');}
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+updateAdminUI();setLang(currentLang);renderBooks();renderNotes();renderStudents();renderSahittoStudents();renderTeachers();updateKeyStatus();initSupabase();
+document.getElementById('aiIn_main').addEventListener('keypress',function(e){if(e.key==='Enter')askAI('main');});
+</script>
+</body>
+</html>
